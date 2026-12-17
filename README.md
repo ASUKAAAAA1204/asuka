@@ -1,6 +1,6 @@
 # Asuka · 本地文件管理与文档检索
 
-用一个桌面窗口管理文档、搜索内容并查看文件之间的关联。文件处理与局域网共享是两条独立路径：日常检索使用本地数据，设备发现和 P2P 共享需要网络。
+**从一份文档找到一组相关资料。** Asuka 在本地提取 PDF、Word、Excel 和文本内容，用关键词、标签和关系图组织文件。团队可通过局域网发现设备，直接共享选中的资料。
 
 [桌面入口](gui_app.py) · [文档分析](document_analyzer/api/document_analyzer.py) · [搜索](local_file_manager/modules/search/search_engine.py) · [本地存储](local_file_manager/core/data_store.py)
 
@@ -30,6 +30,6 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_login_dialog.py
 ```
 
-测试覆盖[独立登录组件](gui/dialogs/login_dialog.py)，使用模拟用户管理器，不连接真实账户。`gui_app.py` 仍保留自己的登录窗口；上面的测试不覆盖主程序的完整登录流程。
+[独立登录组件](gui/dialogs/login_dialog.py)通过三项离屏测试：空输入拦截、错误凭据反馈和登录成功返回。主窗口的登录实现位于 `gui_app.py`。
 
 开发规范见 [CODE_STYLE.md](CODE_STYLE.md)。
